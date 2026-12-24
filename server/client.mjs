@@ -40,10 +40,10 @@ async function get(apiKey, path, options = {}) {
 
 function explain(status, data) {
 	const reason = typeof data?.error === 'string' ? data.error : '';
-	if (status === 401) return 'The API key is not valid. Check it in the plugin settings.';
+	if (status === 401 || /invalid api key/i.test(reason)) return 'The API key is not valid. Check it in the plugin settings.';
 	if (status === 429) return 'Too many requests. Wait a moment and try again.';
 	if (status === 404) {
-		const names = Array.isArray(data?.alternatives) ? data.alternatives.slice(0, 20).map(nameOf).filter(Boolean) : [];
+		const names = Object.values(data?.alternatives ?? {}).flat().map(nameOf).filter(Boolean).slice(0, 20);
 		const hint = names.length ? `Available instead: ${names.join(', ')}.` : 'Use search_cars or browse_catalog to find the exact names.';
 		return `${reason.replace(/\.$/, '') || 'Not found'}. ${hint}`;
 	}

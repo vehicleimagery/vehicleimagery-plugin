@@ -6,7 +6,7 @@ import { createInterface } from 'node:readline';
 import { VehicleImageryError } from './client.mjs';
 import { problemWith, tools } from './tools.mjs';
 
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 const PROTOCOLS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
 const PARSE_ERROR = -32700;
 const INVALID_REQUEST = -32600;

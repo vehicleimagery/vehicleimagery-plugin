@@ -7,7 +7,7 @@ globalThis.fetch = async (url, { headers, redirect }) => {
 	console.error(`REQUEST ${pathname}${new URL(url).search}`);
 	const json = (status, body) => new Response(JSON.stringify(body), { status });
 	if (origin !== 'https://api.vehicleimagery.com' || redirect !== 'manual') return json(500, { error: 'wrong request' });
-	if (headers['x-api-key'] !== 'test-key') return json(401, { error: 'Invalid API key' });
+	if (headers['x-api-key'] !== 'test-key') return json(403, { error: 'Invalid API Key' });
 	if (process.env.FAKE === 'offline') throw new TypeError('fetch failed');
 	if (process.env.FAKE === 'busy') return json(429, { error: 'Too many requests' });
 	if (process.env.FAKE === 'html') return new Response('<html>', { status: 200 });
@@ -21,7 +21,7 @@ globalThis.fetch = async (url, { headers, redirect }) => {
 		case '/api/Tesla/Model 3/2023/Sedan/Standard/all': return json(200, [{ ...CAR, views: { front: true, rear: false, left: true }, colors: COLORS }]);
 		case '/api/Tesla/Model 3/image': return json(200, image('front_left'));
 		case '/api/id/861168897/front': return json(200, image('front'));
-		case '/api/Tesla/Model 9': return json(404, { error: 'Unknown model.', not_found: 'model', alternatives: ['Model 3', 'Model Y'] });
+		case '/api/Tesla/Model 9': return json(404, { error: 'Unknown model.', not_found: 'model', alternatives: { models: ['Model 3', 'Model Y'] } });
 		default: return json(404, { error: 'Not found' });
 	}
 };
