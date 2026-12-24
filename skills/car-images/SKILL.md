@@ -17,7 +17,8 @@ One call returns one view. For several views, call `get_car_image` once per view
 
 ## Check the result
 
-- Read `differences` in the answer. If the year, view or color is not what the user asked for, say so in one sentence.
+- Read `differences` in the answer. If the view, the color or the generation is not what the user asked for, say so in one sentence.
+- The catalog lists a car under the first year of its generation. A request for 2021 can return 2017, and that is the right car.
 - If a color is not found, call `get_car` with `color_search` and offer the names that come back. Do not guess paint names.
 - If several models match, such as a sedan and an estate, ask which one the user means.
 

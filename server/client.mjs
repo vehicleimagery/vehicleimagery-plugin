@@ -116,7 +116,8 @@ export async function getCarImage(apiKey, { id, brand, model, year, variant, vie
 		color: image.settings?.color,
 		format: image.format,
 	};
-	const wishes = id ? { view, color } : { year, variant, view, color };
+	// The catalog lists a car under the first year of its generation, so an earlier year fits the wish.
+	const wishes = id ? { view, color } : { year: Number(year) < image.year ? year : '', variant, view, color };
 	const differences = Object.entries(wishes)
 		.filter(([name, wish]) => normal(wish) && normal(wish) !== normal(result[name]))
 		.map(([name, wish]) => `${name}: ${result[name]} instead of ${wish}`);
