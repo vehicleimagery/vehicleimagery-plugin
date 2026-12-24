@@ -1,0 +1,15 @@
+{
+  "name": "vehicleimagery",
+  "description": "Plugins by Vehicle Imagery",
+  "owner": {
+    "name": "Vehicle Imagery",
+    "url": "https://vehicleimagery.com/"
+  },
+  "plugins": [
+    {
+      "name": "vehicle-imagery",
+      "source": "./",
+      "description": "Find car images by brand, model, year and paint color."
+    }
+  ]
+}

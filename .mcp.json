@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "vehicle-imagery": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/server/index.mjs"],
+      "env": {
+        "VI_API_KEY": "${user_config.api_key}"
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "vehicle-imagery",
+  "displayName": "Vehicle Imagery",
+  "version": "1.0.0",
+  "description": "Find car images by brand, model, year and paint color. Browse the vehicle catalog and get signed image links from the Vehicle Imagery API.",
+  "author": {
+    "name": "Vehicle Imagery",
+    "url": "https://vehicleimagery.com/"
+  },
+  "homepage": "https://vehicleimagery.com/",
+  "repository": "https://github.com/vehicleimagery/vehicleimagery-plugin",
+  "license": "MIT",
+  "keywords": ["car images", "vehicle images", "automotive", "car dealer", "image api"],
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "API key",
+      "description": "Your Vehicle Imagery API key. You get one at https://vehicleimagery.com/contact",
+      "sensitive": true,
+      "required": true
+    }
+  }
+}
